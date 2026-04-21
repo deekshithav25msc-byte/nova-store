@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaStore - Payment</title>
+
+<!-- Bootstrap 5 CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background: linear-gradient(to right, #141e30, #243b55);
+}
+.payment-box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="index.html">NovaStore</a>
+</div>
+</nav>
+
+<div class="container my-5">
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="payment-box">
+
+<h3 class="mb-4 text-center">Secure Payment</h3>
+
+<form>
+
+<!-- Payment Options -->
+<h5>Select Payment Method</h5>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="payment" onclick="showCard()" checked>
+<label class="form-check-label">
+Credit / Debit Card
+</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="payment" onclick="showUPI()">
+<label class="form-check-label">
+UPI Payment
+</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" name="payment" onclick="showCOD()">
+<label class="form-check-label">
+Cash on Delivery (₹50 Extra)
+</label>
+</div>
+
+<hr>
+
+<!-- Card Details -->
+<div id="cardDetails">
+
+<h5>Card Details</h5>
+
+<div class="mb-3">
+<label>Card Number</label>
+<input type="text" class="form-control" placeholder="XXXX-XXXX-XXXX-XXXX">
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label>Expiry Date</label>
+<input type="text" class="form-control" placeholder="MM/YY">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>CVV</label>
+<input type="password" class="form-control" placeholder="***">
+</div>
+</div>
+
+</div>
+
+<!-- UPI Section -->
+<div id="upiDetails" style="display:none;">
+<h5>UPI Payment</h5>
+<div class="mb-3">
+<label>Enter UPI ID</label>
+<input type="text" class="form-control" placeholder="example@upi">
+</div>
+</div>
+
+<!-- COD Section -->
+<div id="codDetails" style="display:none;">
+<div class="alert alert-success">
+You have selected <strong>Cash on Delivery</strong>.<br>
+Please keep ₹50 extra ready for handling charges.<br>
+Payment will be collected at the time of delivery.
+</div>
+</div>
+
+<!-- Order Summary -->
+<hr>
+<h5>Order Summary</h5>
+
+<ul class="list-group mb-3">
+<li class="list-group-item d-flex justify-content-between">
+Products Total <span>₹80,000</span>
+</li>
+<li class="list-group-item d-flex justify-content-between">
+Shipping <span>Free</span>
+</li>
+<li class="list-group-item d-flex justify-content-between">
+COD Charges <span>₹50</span>
+</li>
+<li class="list-group-item d-flex justify-content-between fw-bold">
+Grand Total <span>₹80,050</span>
+</li>
+</ul>
+
+<button class="btn btn-primary w-100">Confirm Payment</button>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+© 2026 NovaStore | Secure Payment
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script to Show/Hide Payment Sections -->
+<script>
+function showCard(){
+document.getElementById("cardDetails").style.display="block";
+document.getElementById("upiDetails").style.display="none";
+document.getElementById("codDetails").style.display="none";
+}
+
+function showUPI(){
+document.getElementById("cardDetails").style.display="none";
+document.getElementById("upiDetails").style.display="block";
+document.getElementById("codDetails").style.display="none";
+}
+
+function showCOD(){
+document.getElementById("cardDetails").style.display="none";
+document.getElementById("upiDetails").style.display="none";
+document.getElementById("codDetails").style.display="block";
+}
+</script>
+<div class="container my-4 text-center">
+    <a href="checkout.html" class="btn btn-secondary">⬅ Previous</a>
+    <a href="login.html" class="btn btn-primary">Next ➡</a>
+</div>
+
+</body>
+</html>
